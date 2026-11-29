@@ -3,135 +3,980 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>NOIRÉ LUXURY | Redefining Style</title>
+<meta name="theme-color" content="#101010">
+
+<title>NOIRÉ LUXURY | Beyond Fashion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 7%;border-bottom:1px solid #292929}
-.logo{font-size:25px;letter-spacing:6px;color:#d6b779;font-weight:bold}
-nav a{color:white;text-decoration:none;margin-left:25px;font-size:12px;letter-spacing:2px}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:60px 8%;background:linear-gradient(90deg,#080808 10%,#08080899 100%),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600') center/cover}
-.hero p{color:#d6b779;letter-spacing:5px;font-size:12px;margin-bottom:20px}
-.hero h1{font-size:clamp(45px,9vw,100px);max-width:750px;line-height:1.05;margin-bottom:25px}
-.hero h1 span{color:#d6b779}
-.button{display:inline-block;width:fit-content;background:#d6b779;color:#080808;padding:16px 30px;text-decoration:none;font-size:12px;letter-spacing:2px;border:0;cursor:pointer}
-.section{padding:85px 7%}
-.section-title{text-align:center;margin-bottom:45px}
-.section-title p{color:#d6b779;font-size:11px;letter-spacing:4px;margin-bottom:15px}
-.section-title h2{font-size:34px;letter-spacing:3px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.product img{width:100%;height:380px;object-fit:cover}
-.product h3{margin-top:18px;font-size:15px;letter-spacing:2px}
-.product p{color:#d6b779;margin-top:10px}
-.order{display:inline-block;margin-top:15px;color:#080808;background:#d6b779;padding:12px 18px;text-decoration:none;font-size:11px;letter-spacing:1px}
-.about{background:#111;text-align:center}
-.about h2{color:#d6b779;letter-spacing:4px;margin-bottom:25px}
-.about p{color:#aaa;max-width:650px;margin:auto;line-height:1.9}
-.cart-section{text-align:center;background:#151515}
-.cart-section h2{color:#d6b779;margin-bottom:15px}
-.cart-count{color:#d6b779;font-size:20px;margin-bottom:20px}
-footer{padding:35px 7%;text-align:center;border-top:1px solid #292929;color:#888;font-size:12px}
-@media(max-width:700px){
-header{flex-direction:column;gap:20px}
-nav a{margin:0 7px;font-size:10px}
-.products{grid-template-columns:1fr}
-.product img{height:420px}
-.hero{min-height:70vh}
+:root {
+  --black: #101010;
+  --dark: #181818;
+  --gold: #c6a56a;
+  --cream: #f5f0e8;
+  --white: #ffffff;
+  --muted: #a5a098;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.announcement {
+  background: var(--gold);
+  color: var(--black);
+  text-align: center;
+  padding: 10px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+header {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid #ffffff15;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,16,16,.96);
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+nav a {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.cart-button {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  padding: 12px 19px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.cart-button span {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+  padding: 80px 9%;
+  background:
+  linear-gradient(90deg, rgba(0,0,0,.91), rgba(0,0,0,.45)),
+  url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(65px, 10vw, 115px);
+  line-height: .91;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero p {
+  color: #d2ccc2;
+  line-height: 1.9;
+  max-width: 420px;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--black);
+  padding: 17px 32px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: none;
+  transition: .3s;
+}
+
+.primary-button:hover {
+  background: var(--cream);
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 100px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading p {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 65px);
+  font-weight: 400;
+}
+
+.section-heading span {
+  display: block;
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto 0;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.product-card {
+  background: var(--dark);
+  overflow: hidden;
+  transition: .35s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-image {
+  height: 390px;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.product-card:hover img {
+  transform: scale(1.06);
+}
+
+.product-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 8px 12px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.product-info {
+  padding: 25px;
+}
+
+.product-category {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.product-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.add-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 12px 15px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.add-button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #191919;
+  align-items: center;
+}
+
+.story-image {
+  min-height: 520px;
+  background:
+  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85') center/cover;
+}
+
+.story-content {
+  padding: 70px 12%;
+}
+
+.story-content .eyebrow {
+  margin-bottom: 20px;
+}
+
+.story-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.story-content h2 span {
+  color: var(--gold);
+}
+
+.story-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.cart-section {
+  background: #151515;
+  padding: 90px 7%;
+}
+
+.cart-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.cart-container h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 400;
+  margin-bottom: 35px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #ffffff18;
+  gap: 15px;
+}
+
+.cart-item h4 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cart-item p {
+  color: var(--gold);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-controls button {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 16px;
+}
+
+.remove-button {
+  background: transparent;
+  border: none;
+  color: #c77c7c;
+  font-size: 11px;
+}
+
+.empty-cart {
+  color: var(--muted);
+  padding: 20px 0;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 0;
+  font-size: 18px;
+}
+
+.cart-total strong {
+  color: var(--gold);
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 19px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.checkout-button:hover {
+  background: var(--cream);
+}
+
+footer {
+  padding: 65px 7% 25px;
+  text-align: center;
+  background: #0b0b0b;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  letter-spacing: 6px;
+  margin-bottom: 15px;
+}
+
+.footer-logo span {
+  color: var(--gold);
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.footer-links a {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.copyright {
+  border-top: 1px solid #ffffff15;
+  padding-top: 25px;
+  margin-top: 35px;
+  font-size: 10px;
+}
+
+@media(max-width: 850px) {
+  header {
+    padding: 0 5%;
+    height: 75px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-image {
+    height: 330px;
+  }
+
+  .story-content {
+    padding: 45px 8%;
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    height: auto;
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 5%;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #ffffff15;
+  }
+
+  nav a {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .cart-button {
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 70px 7%;
+    background-position: 60% center;
+  }
+
+  .hero h1 {
+    font-size: 69px;
+  }
+
+  .section {
+    padding: 75px 5%;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .product-image {
+    height: 420px;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .story-image {
+    min-height: 380px;
+  }
+
+  .story-content {
+    padding: 55px 8%;
+  }
+
+  .story-content h2 {
+    font-size: 49px;
+  }
+
+  .cart-section {
+    padding: 70px 6%;
+  }
+
+  .cart-container h2 {
+    font-size: 43px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+  }
 }
 </style>
 </head>
+
 <body>
+
+<div class="announcement">
+  DISCOVER YOUR STYLE — WELCOME TO NOIRÉ LUXURY
+</div>
+
 <header>
-<div class="logo">NOIRÉ</div>
-<nav>
-<a href="#home">HOME</a>
-<a href="#collection">COLLECTION</a>
-<a href="#about">ABOUT</a>
-<a href="#cart">CART</a>
-</nav>
+
+  <a href="#" class="logo">NOIRÉ<span>.</span></a>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#collection">Collection</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="cart-button" onclick="goToCart()">
+    CART (<span id="cart-count">0</span>)
+  </button>
+
 </header>
-<section class="hero" id="home">
-<p>THE ART OF LUXURY</p>
-<h1>STYLE IS<br><span>YOUR</span> IDENTITY.</h1>
-<a class="button" href="#collection">EXPLORE COLLECTION</a>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <p class="eyebrow">THE ART OF LUXURY</p>
+
+    <h1>
+      STYLE IS<br>
+      <span>YOUR IDENTITY.</span>
+    </h1>
+
+    <p>
+      Discover a world where fashion meets individuality.
+      Explore carefully curated pieces designed for those
+      who appreciate timeless elegance.
+    </p>
+
+    <a href="#collection" class="primary-button">
+      EXPLORE COLLECTION
+    </a>
+
+  </div>
+
 </section>
+
 <section class="section" id="collection">
-<div class="section-title">
-<p>CURATED FOR YOU</p>
-<h2>THE COLLECTION</h2>
-</div>
-<div class="products">
-<div class="product">
-<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800" alt="Signature fashion">
-<h3>THE SIGNATURE LOOK</h3>
-<p>₦85,000</p>
-<button class="order" onclick="addToCart('THE SIGNATURE LOOK',85000)">ADD TO CART</button>
-</div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Modern fashion">
-<h3>MODERN ESSENTIALS</h3>
-<p>₦65,000</p>
-<button class="order" onclick="addToCart('MODERN ESSENTIALS',65000)">ADD TO CART</button>
-</div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800" alt="Luxury fashion">
-<h3>THE LUXURY EDIT</h3>
-<p>₦95,000</p>
-<button class="order" onclick="addToCart('THE LUXURY EDIT',95000)">ADD TO CART</button>
-</div>
-</div>
+
+  <div class="section-heading">
+    <p>CURATED FOR YOU</p>
+    <h2>The Collection</h2>
+    <span></span>
+  </div>
+
+  <div class="products" id="products">
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Signature fashion">
+        <span class="product-tag">BESTSELLER</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">SIGNATURE COLLECTION</p>
+        <h3>The Signature Look</h3>
+        <div class="product-bottom">
+          <span class="price">₦85,000</span>
+          <button class="add-button" onclick="addToCart(0)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Modern fashion">
+        <span class="product-tag">NEW ARRIVAL</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">MODERN COLLECTION</p>
+        <h3>Modern Essentials</h3>
+        <div class="product-bottom">
+          <span class="price">₦65,000</span>
+          <button class="add-button" onclick="addToCart(1)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Luxury fashion">
+        <span class="product-tag">EXCLUSIVE</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">LUXURY COLLECTION</p>
+        <h3>The Luxury Edit</h3>
+        <div class="product-bottom">
+          <span class="price">₦95,000</span>
+          <button class="add-button" onclick="addToCart(2)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Elegant outfit">
+        <span class="product-tag">LIMITED EDITION</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">TIMELESS COLLECTION</p>
+        <h3>Timeless Elegance</h3>
+        <div class="product-bottom">
+          <span class="price">₦75,000</span>
+          <button class="add-button" onclick="addToCart(3)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Contemporary outfit">
+        <span class="product-tag">TRENDING</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">CONTEMPORARY COLLECTION</p>
+        <h3>Urban Statement</h3>
+        <div class="product-bottom">
+          <span class="price">₦55,000</span>
+          <button class="add-button" onclick="addToCart(4)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=900&q=85" alt="Premium fashion">
+        <span class="product-tag">PREMIUM</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">PREMIUM COLLECTION</p>
+        <h3>Classic Luxury</h3>
+        <div class="product-bottom">
+          <span class="price">₦110,000</span>
+          <button class="add-button" onclick="addToCart(5)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
 </section>
-<section class="section cart-section" id="cart">
-<h2>YOUR SHOPPING CART</h2>
-<div class="cart-count">Items: <span id="cartCount">0</span></div>
-<div id="cartItems">Your cart is empty.</div>
-<h3 id="total" style="margin:20px 0;color:#d6b779">Total: ₦0</h3>
-<button class="button" onclick="checkout()">ORDER THROUGH WHATSAPP</button>
+
+<section class="story" id="about">
+
+  <div class="story-image"></div>
+
+  <div class="story-content">
+
+    <p class="eyebrow">OUR PHILOSOPHY</p>
+
+    <h2>
+      Beyond<br>
+      <span>Fashion.</span>
+    </h2>
+
+    <p>
+      NOIRÉ LUXURY represents confidence, individuality
+      and timeless elegance.
+
+      We believe fashion is more than what you wear.
+      It is how you express yourself, how you carry
+      yourself and how you make your presence known.
+    </p>
+
+    <a href="#collection" class="primary-button">
+      DISCOVER NOIRÉ
+    </a>
+
+  </div>
+
 </section>
-<section class="section about" id="about">
-<h2>BEYOND FASHION.</h2>
-<p>NOIRÉ LUXURY represents confidence, individuality and timeless elegance. Discover a collection designed for those who refuse to blend in.</p>
+
+<section class="cart-section" id="cart">
+
+  <div class="cart-container">
+
+    <h2>Your Shopping Cart</h2>
+
+    <div id="cart-items">
+      <p class="empty-cart">Your cart is currently empty.</p>
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cart-total">₦0</strong>
+    </div>
+
+    <button class="checkout-button" onclick="checkout()">
+      ORDER THROUGH WHATSAPP
+    </button>
+
+  </div>
+
 </section>
-<footer>
-© 2026 NOIRÉ LUXURY. ALL RIGHTS RESERVED.
+
+<footer id="contact">
+
+  <div class="footer-logo">NOIRÉ<span>.</span></div>
+
+  <p>BEYOND FASHION. BEYOND EXPECTATIONS.</p>
+
+  <div class="footer-links">
+    <a href="#">HOME</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#about">ABOUT US</a>
+    <a href="#cart">SHOPPING CART</a>
+  </div>
+
+  <p>For enquiries and orders, contact us through WhatsApp.</p>
+
+  <div class="copyright">
+    © 2026 NOIRÉ LUXURY. ALL RIGHTS RESERVED.
+  </div>
+
 </footer>
+
 <script>
-let cart=[];
-function addToCart(name,price){
-cart.push({name,price});
+
+const products = [
+  { name: "The Signature Look", price: 85000 },
+  { name: "Modern Essentials", price: 65000 },
+  { name: "The Luxury Edit", price: 95000 },
+  { name: "Timeless Elegance", price: 75000 },
+  { name: "Urban Statement", price: 55000 },
+  { name: "Classic Luxury", price: 110000 }
+];
+
+const whatsappNumber = "2348035217644";
+
+let cart = [];
+
+function formatPrice(amount) {
+  return "₦" + amount.toLocaleString("en-NG");
+}
+
+function addToCart(index) {
+
+  const existing = cart.find(item => item.id === index);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: index,
+      name: products[index].name,
+      price: products[index].price,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+
+  alert(products[index].name + " added to your cart!");
+}
+
+function updateCart() {
+
+  const container = document.getElementById("cart-items");
+  const count = document.getElementById("cart-count");
+  const totalElement = document.getElementById("cart-total");
+
+  let total = 0;
+  let quantityTotal = 0;
+
+  if (cart.length === 0) {
+
+    container.innerHTML =
+      '<p class="empty-cart">Your cart is currently empty.</p>';
+
+  } else {
+
+    container.innerHTML = cart.map(item => {
+
+      total += item.price * item.quantity;
+      quantityTotal += item.quantity;
+
+      return `
+        <div class="cart-item">
+
+          <div>
+            <h4>${item.name}</h4>
+            <p>${formatPrice(item.price)} × ${item.quantity}</p>
+          </div>
+
+          <div class="quantity-controls">
+
+            <button onclick="changeQuantity(${item.id}, -1)">−</button>
+
+            <span>${item.quantity}</span>
+
+            <button onclick="changeQuantity(${item.id}, 1)">+</button>
+
+            <button class="remove-button"
+              onclick="removeItem(${item.id})">
+              REMOVE
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+  }
+
+  count.textContent = quantityTotal;
+  totalElement.textContent = formatPrice(total);
+
+}
+
+function changeQuantity(id, change) {
+
+  const item = cart.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  }
+
+  updateCart();
+
+}
+
+function removeItem(id) {
+
+  cart = cart.filter(item => item.id !== id);
+
+  updateCart();
+
+}
+
+function goToCart() {
+
+  document.getElementById("cart").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+function checkout() {
+
+  if (cart.length === 0) {
+
+    alert("Your shopping cart is empty. Add a product first.");
+
+    return;
+
+  }
+
+  let total = 0;
+
+  let message = "Hello NOIRÉ LUXURY! I would like to place an order:\n\n";
+
+  cart.forEach(item => {
+
+    const subtotal = item.price * item.quantity;
+
+    total += subtotal;
+
+    message +=
+      item.name +
+      "\nQuantity: " + item.quantity +
+      "\nPrice: " + formatPrice(subtotal) +
+      "\n\n";
+
+  });
+
+  message +=
+    "TOTAL: " + formatPrice(total) +
+    "\n\nPlease provide the next steps for completing my order.";
+
+  const whatsappURL =
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+}
+
 updateCart();
-}
-function updateCart(){
-document.getElementById("cartCount").textContent=cart.length;
-let items=document.getElementById("cartItems");
-let total=0;
-if(cart.length===0){
-items.textContent="Your cart is empty.";
-}else{
-items.innerHTML=cart.map(item=>{
-total+=item.price;
-return `<p style="margin:12px">${item.name} — ₦${item.price.toLocaleString("en-NG")}</p>`;
-}).join("");
-}
-document.getElementById("total").textContent="Total: ₦"+total.toLocaleString("en-NG");
-}
-function checkout(){
-if(cart.length===0){
-alert("Your shopping cart is empty.");
-return;
-}
-let message="Hello NOIRÉ LUXURY, I want to order:\n";
-let total=0;
-cart.forEach(item=>{
-message+=item.name+" - ₦"+item.price.toLocaleString("en-NG")+"\n";
-total+=item.price;
-});
-message+="\nTotal: ₦"+total.toLocaleString("en-NG");
-let phone="2340000000000";
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-}
+
 </script>
+
 </body>
 </html>
